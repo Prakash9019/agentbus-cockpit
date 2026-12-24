@@ -87,8 +87,13 @@ describe('NextStep', () => {
     const s = await render(<NextStep step={{ kind: 'start', agent: CODEX }} onNewSession={start} />);
     expect(s.container.querySelector('.next-step-title')?.textContent).toBe('Start your first session.');
     expect(s.container.querySelector('.next-step-text')?.textContent).toContain('Pick a project folder');
+    expect(s.container.querySelector('.next-step-go')?.textContent).toBe('New session');
     await click(s.container.querySelector('.next-step-go')!);
     expect(start).toHaveBeenCalledWith('codex');
+    const sub = await render(<NextStep step={{ kind: 'sign-in', agent: CLAUDE }} onSignIn={connect} />);
+    expect(sub.container.querySelector('.next-step-go')?.textContent).toBe('Open Machines');
+    const api = await render(<NextStep step={{ kind: 'sign-in', agent: { id: 'key-agent', name: 'API agent', harness: 'claude', access: 'api' } }} onSignIn={connect} />);
+    expect(api.container.querySelector('.next-step-go')?.textContent).toBe('Set API key');
   });
   it('leaves out a button the source cannot act on', async () => {
     const r = await render(<NextStep step={{ kind: 'add-agent' }} />);

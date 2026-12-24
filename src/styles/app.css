@@ -512,6 +512,11 @@ tr.ev-open > td { background: var(--bg); border-bottom: 1px solid var(--line); p
 .form-hint.next-step svg { margin-right: 0; flex: 0 0 auto; }
 .form-hint.next-step { display: flex; align-items: flex-start; gap: 0.75rem; font-size: var(--fs-s); padding: 0.75rem; }
 .form-hint.next-step .next-step-go { align-self: center; flex: 0 0 auto; }
+.first-task { margin: 0 0 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--panel); }
+.first-task-title { display: block; color: var(--ink); font-size: var(--fs-m); font-weight: 600; }
+.first-task > p { margin: 0.25rem 0 0.625rem; color: var(--ink2); font-size: var(--fs-s); line-height: 1.4; }
+.first-task-context { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--ink2); font-size: var(--fs-xs); }
+.first-task-context b { color: var(--ink); font-weight: 600; }
 .form-error code, .form-warn code, .form-hint code { font-size: var(--fs-xs); color: inherit; }
 .reply-foot { display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem 0.25rem 0; font-size: var(--fs-xs); color: var(--ink3); min-height: 1.25rem; }
 #c-reply .form-error { margin-top: 0.3125rem; }

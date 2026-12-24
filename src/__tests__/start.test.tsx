@@ -1007,6 +1007,9 @@ describe('New session: name, no first message, folders', () => {
     expect(r.container.querySelector('.new-dialog')).toBeNull();
     expect(r.container.querySelector('#c-head .colhead-title')?.textContent).toBe('Login fix');
     expect(r.container.querySelectorAll('#c-msgs .tb').length).toBe(0);
+    expect(r.container.querySelector('.first-task-title')?.textContent).toBe('Give your agent a task.');
+    expect(r.container.querySelector('.first-task')?.textContent).toContain('Agent: Claude');
+    expect(r.container.querySelector('.first-task')?.textContent).toContain('Folder: /Users/ana/x');
     expect(r.container.querySelector('#sessions .sess.on')).toBeNull();
     const input = r.container.querySelector('#c-reply textarea') as HTMLTextAreaElement;
     expect(input.disabled).toBe(false);

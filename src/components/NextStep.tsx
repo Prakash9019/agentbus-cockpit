@@ -32,20 +32,20 @@ export const NextStep: React.FC<{
       text = plan
         ? `Sign in to ${harnessName(step.agent.harness)} on the machine that will run it.`
         : `Set the API key for ${step.agent.name} so it can run.`;
-      label = plan ? 'Machines' : 'Keys';
+      label = plan ? 'Open Machines' : 'Set API key';
       act = onSignIn && (() => onSignIn(step.agent.id));
       break;
     }
     case 'machine-offline':
       title = 'Bring your machine online.';
       text = `Bring ${step.machines.join(', ')} online to run ${harnessName(step.agent.harness)}.`;
-      label = 'Machines';
+      label = 'Open Machines';
       act = onSignIn && (() => onSignIn(step.agent.id));
       break;
     default:
       title = 'Start your first session.';
       text = 'A session keeps the conversation and work for a task together. Pick a project folder, then tell the agent what you want to do.';
-      label = `New ${SESSION}`;
+      label = 'New session';
       act = onNewSession && (() => onNewSession(step.agent?.id));
   }
   return (

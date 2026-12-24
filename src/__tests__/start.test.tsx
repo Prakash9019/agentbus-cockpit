@@ -1013,6 +1013,8 @@ describe('New session: name, no first message, folders', () => {
     expect(r.container.querySelector('#sessions .sess.on')).toBeNull();
     const input = r.container.querySelector('#c-reply textarea') as HTMLTextAreaElement;
     expect(input.disabled).toBe(false);
+    expect(document.activeElement).toBe(input);
+    expect((r.container.querySelector('#c-reply button[type="submit"]') as HTMLButtonElement).disabled).toBe(true);
     // No picker beside Send: the header names the agent the session starts on.
     expect(r.container.querySelector('#c-reply .next-agent')).toBeNull();
     expect((r.container.querySelector('#c-head .c-agent') as HTMLElement).dataset.agent).toBe('claude');
